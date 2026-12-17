@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Animal Island</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="startScreen">
+    <div class="start-card">
+      <p class="eyebrow">JOUW EIGEN WERELD</p>
+      <h1>My Animal Island</h1>
+      <p>Welkom op jouw gezellige dieren eiland.</p>
+
+      <label for="playerName">Naam van je personage</label>
+      <input id="playerName" maxlength="18" value="Alex">
+
+      <button id="startButton">Naar mijn eiland</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <strong>MY ANIMAL ISLAND</strong>
+    <span id="islandTime">Een zonnige dag</span>
+    <button id="helpButton">?</button>
+  </header>
+
+  <aside class="side-panel">
+    <h3>MIJN EILAND</h3>
+    <p>Schelpen: <strong id="shells">120</strong></p>
+    <p>Ontmoette dieren: <strong id="friends">0</strong></p>
+    <button id="animalsButton">Mijn dieren</button>
+    <button id="musicButton">Muziek kiezen</button>
+    <input id="musicFile" type="file" accept="audio/*" hidden>
+  </aside>
+
+  <div id="musicLabel" class="music-label">
+    <strong id="musicTitle">Mijn eilandradio</strong>
+    <small id="musicArtist">Nog geen muziek gekozen</small>
+  </div>
+
+  <div class="controls">
+    WASD of pijltjes = lopen · E = praten · Muis slepen = camera
+  </div>
+
+  <div id="message" class="message"></div>
+
+  <div id="helpPanel" class="popup hidden">
+    <button class="close">×</button>
+    <h2>Besturing</h2>
+    <p>WASD of pijltjestoetsen: lopen.</p>
+    <p>Druk op E om met een dier te praten.</p>
+    <p>Sleep met je muis om de camera te draaien.</p>
+    <p>Gebruik het scrollwiel om in en uit te zoomen.</p>
+  </div>
+
+  <div id="animalsPanel" class="popup hidden">
+    <button class="close">×</button>
+    <h2>De dieren op mijn eiland</h2>
+    <div id="animalList"></div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
